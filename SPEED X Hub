@@ -24,7 +24,7 @@ end
 print("[SPEED X] Script starting...")
 
 -- ลบ UI เก่าถ้ามี
-local function cleanupOld(parent)
+function cleanupOld(parent)
 	pcall(function()
 		local old = parent and parent:FindFirstChild("GalaxyHub")
 		if old then old:Destroy() end
@@ -40,7 +40,7 @@ Gui.ResetOnSpawn = false
 Gui.IgnoreGuiInset = true
 Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-local function safeParentGui(gui)
+function safeParentGui(gui)
 	if not gui then return false end
 	local ok = false
 	pcall(function()
@@ -107,7 +107,7 @@ for k, v in pairs(THEMES[currentTheme]) do COLORS[k] = v end
 -- ==================== i18n (default English) ====================
 local currentLang = "en"
 local langApplyFns = {}
-local function registerLangApply(fn)
+function registerLangApply(fn)
 	table.insert(langApplyFns, fn)
 end
 local LANG = {
@@ -216,11 +216,11 @@ local LANG = {
 		lang_th = "ไทย",
 	},
 }
-local function L(key)
+function L(key)
 	local pack = LANG[currentLang] or LANG.en
 	return pack[key] or (LANG.en[key] or key)
 end
-local function setLanguage(code)
+function setLanguage(code)
 	if not LANG[code] then return end
 	currentLang = code
 	for _, fn in ipairs(langApplyFns) do
@@ -230,11 +230,11 @@ end
 
 
 local themeApplyFns = {}
-local function registerThemeApply(fn)
+function registerThemeApply(fn)
 	table.insert(themeApplyFns, fn)
 end
 
-local function tween(obj, props, duration, style, dir)
+function tween(obj, props, duration, style, dir)
 	local tw = TweenService:Create(
 		obj,
 		TweenInfo.new(duration or 0.25, style or Enum.EasingStyle.Quint, dir or Enum.EasingDirection.Out),
@@ -244,7 +244,7 @@ local function tween(obj, props, duration, style, dir)
 	return tw
 end
 
-local function applyTheme(name)
+function applyTheme(name)
 	local t = THEMES[name]
 	if not t then return end
 	currentTheme = name
@@ -441,7 +441,7 @@ HeaderLine.BorderSizePixel = 0
 HeaderLine.ZIndex = 3
 HeaderLine.Parent = Main
 
-local function createHeaderBtn(text, offsetRight, hoverBg, textCol)
+function createHeaderBtn(text, offsetRight, hoverBg, textCol)
 	local btn = Instance.new("TextButton")
 	btn.Size = UDim2.fromOffset(30, 30)
 	btn.Position = UDim2.new(1, offsetRight, 0.5, -15)
@@ -543,7 +543,7 @@ ContentStroke.Transparency = 0.45
 ContentStroke.Parent = Content
 
 -- ==================== VECTOR TAB ICONS ====================
-local function createTabIcon(parent, tabName, iconColor)
+function createTabIcon(parent, tabName, iconColor)
 	local holder = Instance.new("Frame")
 	holder.Name = "TabIcon"
 	holder.Size = UDim2.fromOffset(18, 18)
@@ -654,7 +654,7 @@ local tabButtons = {}
 local tabIconSetters = {}
 local currentTab = nil
 
-local function createEmptyPage(name, descText)
+function createEmptyPage(name, descText)
 	local page = Instance.new("ScrollingFrame")
 	page.Name = name
 	page.Size = UDim2.new(1, 0, 1, 0)
@@ -871,7 +871,7 @@ local function createEmptyPage(name, descText)
 	return page
 end
 
-local function createTabButton(name, index)
+function createTabButton(name, index)
 	local btn = Instance.new("TextButton")
 	btn.Name = "Tab_" .. name
 	btn.Size = UDim2.new(1, 0, 0, 35)
@@ -931,7 +931,7 @@ local function createTabButton(name, index)
 	return btn
 end
 
-local function switchTo(name)
+function switchTo(name)
 	if currentTab == name then return end
 	if currentTab then
 		pages[currentTab].Visible = false
@@ -1084,7 +1084,7 @@ UserInputService.InputEnded:Connect(function(input)
 	end
 end)
 
-local function expandUI()
+function expandUI()
 	if not isMinimized then return end
 	isMinimized = false
 	miniPos = Main.Position
@@ -1109,7 +1109,7 @@ local function expandUI()
 	MinBtn.Text = "−"
 end
 
-local function minimizeUI()
+function minimizeUI()
 	if isMinimized then return end
 	isMinimized = true
 	normalSize = Main.Size
@@ -1136,7 +1136,7 @@ local dragging = false
 local dragStart, startPos
 local movedDist = 0
 
-local function beginDrag(input)
+function beginDrag(input)
 	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
 		dragging = true
 		movedDist = 0
@@ -1177,7 +1177,7 @@ UserInputService.InputEnded:Connect(function(input)
 	end
 end)
 
-local function showConfirmClose()
+function showConfirmClose()
 	local overlay = Instance.new("Frame")
 	overlay.Size = UDim2.new(1, 0, 1, 0)
 	overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
@@ -1261,7 +1261,7 @@ end
 CloseBtn.MouseButton1Click:Connect(showConfirmClose)
 
 -- ==================== LOADER ====================
-local function playLoader(onDone)
+function playLoader(onDone)
 	local loaderGui = Instance.new("ScreenGui")
 	loaderGui.Name = "SpeedXLoader"
 	loaderGui.ResetOnSpawn = false
@@ -1410,11 +1410,11 @@ local aimUI = {
 local aimConn = nil
 local aimChangeListeners = {}
 
-local function aimFireChange(field, value)
+function aimFireChange(field, value)
 	for _, fn in ipairs(aimChangeListeners) do pcall(fn, field, value) end
 end
 
-local function aimSafeParentGui(gui)
+function aimSafeParentGui(gui)
 	local ok = false
 	pcall(function() if gethui then gui.Parent = gethui() ok = true end end)
 	if ok and gui.Parent then return true end
@@ -1424,7 +1424,7 @@ local function aimSafeParentGui(gui)
 	return false
 end
 
-local function buildFovOverlay()
+function buildFovOverlay()
 	if aimUI.fovGui then return end
 	local fovGui = Instance.new("ScreenGui")
 	fovGui.Name = "SX_OverlayRing"
@@ -1476,7 +1476,7 @@ local function buildFovOverlay()
 	aimUI.glowGradient, aimUI.ringGradient = glowGradient, ringGradient
 end
 
-local function startRainbow()
+function startRainbow()
 	if aimUI.rainbowSpinConn then return end
 	aimUI.rainbowAngle, aimUI.rainbowHue = 0, 0
 	aimUI.rainbowSpinConn = RunService.RenderStepped:Connect(function(dt)
@@ -1491,20 +1491,20 @@ local function startRainbow()
 	end)
 end
 
-local function stopRainbow()
+function stopRainbow()
 	if aimUI.rainbowSpinConn then
 		aimUI.rainbowSpinConn:Disconnect()
 		aimUI.rainbowSpinConn = nil
 	end
 end
 
-local function isCarGlass(inst)
+function isCarGlass(inst)
 	if not inst then return false end
 	local n = string.lower(inst.Name)
 	return (string.find(n, "glass") or string.find(n, "window") or string.find(n, "windshield")) ~= nil
 end
 
-local function hasWallBetween(fromPos, toPos, targetChar)
+function hasWallBetween(fromPos, toPos, targetChar)
 	if not aimState.wallCheck then return false end
 	local dir = toPos - fromPos
 	if dir.Magnitude < 1 then return false end
@@ -1531,7 +1531,7 @@ local function hasWallBetween(fromPos, toPos, targetChar)
 	return blockedHits >= 1
 end
 
-local function isDriver(plr)
+function isDriver(plr)
 	local char = plr.Character
 	if not char then return false end
 	local hum = char:FindFirstChildOfClass("Humanoid")
@@ -1542,14 +1542,14 @@ local function isDriver(plr)
 	return string.find(n, "drive") ~= nil or string.find(n, "driver") ~= nil
 end
 
-local function isTargetValid(plr)
+function isTargetValid(plr)
 	if not plr or not plr.Parent or not plr.Character then return false end
 	local head = plr.Character:FindFirstChild("Head")
 	local hum = plr.Character:FindFirstChildOfClass("Humanoid")
 	return head and hum and hum.Health > 0
 end
 
-local function screenScore(part, cam)
+function screenScore(part, cam)
 	if not part or not cam then return math.huge, false end
 	local screen, onScreen = cam:WorldToViewportPoint(part.Position)
 	if (not onScreen) or screen.Z <= 0 then return math.huge, false end
@@ -1558,7 +1558,7 @@ local function screenScore(part, cam)
 	return math.sqrt(dx * dx + dy * dy), true
 end
 
-local function getClosestInFov()
+function getClosestInFov()
 	local cam = workspace.CurrentCamera
 	local myChar = Player.Character
 	local myHead = myChar and myChar:FindFirstChild("Head")
@@ -1602,20 +1602,20 @@ local function getClosestInFov()
 	return best
 end
 
-local function isInVehicle(char)
+function isInVehicle(char)
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	if not hum or not hum.SeatPart then return false end
 	return hum.SeatPart:IsA("VehicleSeat") or hum.SeatPart:IsA("Seat")
 end
 
-local function getBodyPart(char)
+function getBodyPart(char)
 	return char:FindFirstChild("HumanoidRootPart")
 		or char:FindFirstChild("UpperTorso")
 		or char:FindFirstChild("Torso")
 		or char:FindFirstChild("Head")
 end
 
-local function getAimPart(char)
+function getAimPart(char)
 	if isInVehicle(char) then return char:FindFirstChild("Head") end
 	if aimState.mode == "Head" then
 		return char:FindFirstChild("Head") or getBodyPart(char)
@@ -1630,7 +1630,7 @@ local function getAimPart(char)
 	return getBodyPart(char)
 end
 
-local function predictPos(part)
+function predictPos(part)
 	if not part then return nil end
 	local vel = Vector3.zero
 	pcall(function() vel = part.AssemblyLinearVelocity end)
@@ -1641,13 +1641,13 @@ local function predictPos(part)
 	return part.Position + leadVel * (lead / speed)
 end
 
-local function hideBeam()
+function hideBeam()
 	if aimUI.beamPart and aimUI.beamPart.Parent then
 		aimUI.beamPart.Transparency = 1
 	end
 end
 
-local function clearAimHighlight()
+function clearAimHighlight()
 	if aimUI.aimHighlight then
 		pcall(function() aimUI.aimHighlight:Destroy() end)
 		aimUI.aimHighlight = nil
@@ -1655,7 +1655,7 @@ local function clearAimHighlight()
 	aimUI.aimHighlightTarget = nil
 end
 
-local function updateAimHighlight(plr)
+function updateAimHighlight(plr)
 	if not plr or not plr.Character then clearAimHighlight() return end
 	if aimUI.aimHighlightTarget == plr and aimUI.aimHighlight and aimUI.aimHighlight.Parent then
 		pcall(function() aimUI.aimHighlight.Adornee = plr.Character end)
@@ -1674,7 +1674,7 @@ local function updateAimHighlight(plr)
 	aimUI.aimHighlight, aimUI.aimHighlightTarget = hl, plr
 end
 
-local function updateBeam(fromPos, toPos)
+function updateBeam(fromPos, toPos)
 	if not fromPos or not toPos then hideBeam() return end
 	local dist = (toPos - fromPos).Magnitude
 	if dist < 0.5 then hideBeam() return end
@@ -1694,7 +1694,7 @@ local function updateBeam(fromPos, toPos)
 	aimUI.beamPart.Transparency = 0.25
 end
 
-local function startLoop()
+function startLoop()
 	if aimConn then aimConn:Disconnect() end
 	aimState.smoothPos = nil
 	aimConn = RunService.RenderStepped:Connect(function(dt)
@@ -1760,7 +1760,7 @@ local function startLoop()
 	end)
 end
 
-local function stopLoop()
+function stopLoop()
 	if aimConn then aimConn:Disconnect() aimConn = nil end
 	aimState.aimTarget, aimState.smoothPos = nil, nil
 	SharedState.SharedAimTarget = nil
@@ -1840,7 +1840,7 @@ function Aimbot.destroy()
 end
 
 -- ==================== Aimbot Page UI ====================
-local function makeCard(parent, order, height)
+function makeCard(parent, order, height)
 	local card = Instance.new("Frame")
 	card.Size = UDim2.new(1, 0, 0, height)
 	card.BackgroundColor3 = COLORS.Card
@@ -1860,7 +1860,7 @@ local function makeCard(parent, order, height)
 	return card, st
 end
 
-local function makeToggle(parent, y, labelText, initial, onChange)
+function makeToggle(parent, y, labelText, initial, onChange)
 	local row = Instance.new("Frame")
 	row.Size = UDim2.new(1, -24, 0, 36)
 	row.Position = UDim2.new(0, 12, 0, y)
@@ -1910,7 +1910,7 @@ local function makeToggle(parent, y, labelText, initial, onChange)
 	return set, function() return on end
 end
 
-local function buildAimbotPage()
+function buildAimbotPage()
 	local page = pages["Aimbot"]
 	if not page then return end
 	for _, child in ipairs(page:GetChildren()) do
@@ -2153,13 +2153,13 @@ local Friends = {}
 local friendsListeners = {}
 local friendsInitialized = false
 
-local function friendsFire(action, userId)
+function friendsFire(action, userId)
 	for _, fn in ipairs(friendsListeners) do
 		pcall(fn, action, userId)
 	end
 end
 
-local function buildAvatarUrl(userId, size)
+function buildAvatarUrl(userId, size)
 	return string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=%d&h=%d",
 		userId, size or 48, size or 48)
 end
@@ -2274,7 +2274,7 @@ function Friends.destroy()
 end
 
 -- ==================== Friends Page UI ====================
-local function buildFriendsPage()
+function buildFriendsPage()
 	local page = pages["Friends"]
 	if not page then return end
 
@@ -2547,7 +2547,7 @@ local WeaponDatabase = {}
 local BillboardCache, InvSignatureCache, InvPlayerConns = {}, {}, {}
 local invHeartbeat = nil
 
-local function invBuildKey(tool)
+function invBuildKey(tool)
 	local handle = tool:FindFirstChild("Handle")
 	local displayName = tool:GetAttribute("DisplayName") or tool.Name
 	local itemId = tool:GetAttribute("ItemId") or tool:GetAttribute("Id") or tool.Name
@@ -2567,7 +2567,7 @@ local function invBuildKey(tool)
 	return "NAME_" .. displayName .. "_" .. tool.Name .. "_RARITY_" .. rarity
 end
 
-local function invRegisterItems(folder)
+function invRegisterItems(folder)
 	for _, tool in ipairs(folder:GetChildren()) do
 		if tool:IsA("Tool") then
 			local key = invBuildKey(tool)
@@ -2593,7 +2593,7 @@ end)
 
 -- name -> icon lookup for Items sniper list (same ImageId as Inventory Viewer)
 local ItemIconByName = {}
-local function rebuildItemIconIndex()
+function rebuildItemIconIndex()
 	for k in pairs(ItemIconByName) do ItemIconByName[k] = nil end
 	for _, info in pairs(WeaponDatabase) do
 		if info.Name then
@@ -2628,7 +2628,7 @@ local function rebuildItemIconIndex()
 end
 rebuildItemIconIndex()
 
-local function getItemIconInfo(itemName)
+function getItemIconInfo(itemName)
 	if not itemName then return nil end
 	local key = string.lower(tostring(itemName))
 	local info = ItemIconByName[key]
@@ -2642,12 +2642,12 @@ local function getItemIconInfo(itemName)
 	return nil
 end
 
-local function invGetInfo(tool)
+function invGetInfo(tool)
 	if not tool or not tool:IsA("Tool") then return nil end
 	return WeaponDatabase[invBuildKey(tool)]
 end
 
-local function invCollectTools(plr, char)
+function invCollectTools(plr, char)
 	local tools, seen = {}, {}
 	for _, name in ipairs({"Backpack","StarterGear","StarterPack"}) do
 		local c = plr:FindFirstChild(name)
@@ -2671,7 +2671,7 @@ local function invCollectTools(plr, char)
 	return tools
 end
 
-local function invSigOf(tools)
+function invSigOf(tools)
 	local parts = {}
 	for i, t in ipairs(tools) do
 		local info = invGetInfo(t)
@@ -2680,7 +2680,7 @@ local function invSigOf(tools)
 	return table.concat(parts, ";")
 end
 
-local function invUpdateBillboard(plr, force)
+function invUpdateBillboard(plr, force)
 	if not invState.enabled or plr == Player then return end
 	local char = plr.Character
 	if not char then
@@ -2743,7 +2743,7 @@ local function invUpdateBillboard(plr, force)
 	end
 end
 
-local function invDisconnectConns(plr)
+function invDisconnectConns(plr)
 	local conns = InvPlayerConns[plr]
 	if conns then
 		for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
@@ -2751,7 +2751,7 @@ local function invDisconnectConns(plr)
 	end
 end
 
-local function invBindEvents(plr)
+function invBindEvents(plr)
 	if plr == Player then return end
 	invDisconnectConns(plr)
 	local conns = {}
@@ -2833,25 +2833,25 @@ local rainbowState = { enabled = false }
 local rainbowHL, rainbowCharConns = {}, {}
 local rainbowConn, rainbowAdded, rainbowRemoved, rainbowFolder = nil, nil, nil, nil
 
-local function rainbowGetParent()
+function rainbowGetParent()
 	local ok, p = pcall(function()
 		return gethui and gethui() or game:GetService("CoreGui")
 	end)
 	return (ok and p) or PlayerGui
 end
 
-local function rainbowColor(t)
+function rainbowColor(t)
 	return Color3.fromHSV((t * 0.35) % 1, 1, 1)
 end
 
-local function rainbowRemove(plr)
+function rainbowRemove(plr)
 	if rainbowHL[plr] then
 		pcall(function() rainbowHL[plr]:Destroy() end)
 		rainbowHL[plr] = nil
 	end
 end
 
-local function rainbowEnsure(plr)
+function rainbowEnsure(plr)
 	if plr == Player or not rainbowFolder then return end
 	if not plr.Parent then
 		rainbowRemove(plr)
@@ -2881,7 +2881,7 @@ local function rainbowEnsure(plr)
 	end
 end
 
-local function rainbowApplyAll()
+function rainbowApplyAll()
 	for _, plr in ipairs(Players:GetPlayers()) do
 		pcall(rainbowEnsure, plr)
 	end
@@ -2893,7 +2893,7 @@ local function rainbowApplyAll()
 	end
 end
 
-local function rainbowHookPlayer(plr)
+function rainbowHookPlayer(plr)
 	if plr == Player then return end
 	if rainbowCharConns[plr] then
 		pcall(function() rainbowCharConns[plr]:Disconnect() end)
@@ -2980,14 +2980,14 @@ local NameESP = {}
 local nameState = { enabled = false }
 local nameTags, nameConn = {}, nil
 
-local function nameClear()
+function nameClear()
 	for _, gui in pairs(nameTags) do
 		pcall(function() gui:Destroy() end)
 	end
 	nameTags = {}
 end
 
-local function nameApplyAll()
+function nameApplyAll()
 	for _, plr in ipairs(Players:GetPlayers()) do
 		if plr ~= Player and plr.Character then
 			local head = plr.Character:FindFirstChild("Head")
@@ -3063,14 +3063,14 @@ local HealthBarESP = {}
 local hpState = { enabled = false }
 local hpBars, hpConn = {}, nil
 
-local function healthColor(pct)
+function healthColor(pct)
 	if pct > 0.7 then return Color3.fromRGB(0, 255, 100)
 	elseif pct > 0.4 then return Color3.fromRGB(255, 220, 0)
 	elseif pct > 0.2 then return Color3.fromRGB(255, 140, 0)
 	else return Color3.fromRGB(255, 50, 50) end
 end
 
-local function hpEnsureBar(plr)
+function hpEnsureBar(plr)
 	if plr == Player or not plr.Parent then return end
 	local char = plr.Character
 	if not char then return end
@@ -3166,7 +3166,7 @@ local function hpEnsureBar(plr)
 	end
 end
 
-local function hpApplyAll()
+function hpApplyAll()
 	for _, plr in ipairs(Players:GetPlayers()) do
 		pcall(hpEnsureBar, plr)
 	end
@@ -3213,14 +3213,14 @@ local tracerState = { enabled = false }
 local tracersBuf, tracerScreen, tracerHlFolder = {}, nil, nil
 local tracerConn, tracerAdded, tracerRemoved = nil, nil, nil
 
-local function tracerGetParent()
+function tracerGetParent()
 	local ok, p = pcall(function()
 		return gethui and gethui() or game:GetService("CoreGui")
 	end)
 	return (ok and p) or PlayerGui
 end
 
-local function tracerRemove(plr)
+function tracerRemove(plr)
 	local d = tracersBuf[plr]
 	if not d then return end
 	pcall(function()
@@ -3230,7 +3230,7 @@ local function tracerRemove(plr)
 	tracersBuf[plr] = nil
 end
 
-local function tracerCreate(plr)
+function tracerCreate(plr)
 	if plr == Player or not tracerScreen or not tracerHlFolder then return end
 	tracerRemove(plr)
 	local line = Instance.new("Frame")
@@ -3374,7 +3374,7 @@ local R6_Joints = {
 	{"Torso", "Right Leg"},
 }
 
-local function skelGetParent()
+function skelGetParent()
 	local ok, parent = pcall(function()
 		return gethui and gethui() or game:GetService("CoreGui")
 	end)
@@ -3382,7 +3382,7 @@ local function skelGetParent()
 	return PlayerGui
 end
 
-local function skelCreateLine(parent, color, thickness)
+function skelCreateLine(parent, color, thickness)
 	local line = Instance.new("Frame")
 	line.AnchorPoint = Vector2.new(0.5, 0.5)
 	line.BackgroundColor3 = color
@@ -3393,7 +3393,7 @@ local function skelCreateLine(parent, color, thickness)
 	return line
 end
 
-local function skelUpdateLine(line, p1, p2, thickness)
+function skelUpdateLine(line, p1, p2, thickness)
 	local delta = p2 - p1
 	local dist = delta.Magnitude
 	if dist < 1 then
@@ -3408,7 +3408,7 @@ local function skelUpdateLine(line, p1, p2, thickness)
 	line.Visible = true
 end
 
-local function skelRemove(plr)
+function skelRemove(plr)
 	local cache = skelCache[plr]
 	if cache then
 		pcall(function() cache.Folder:Destroy() end)
@@ -3416,7 +3416,7 @@ local function skelRemove(plr)
 	end
 end
 
-local function skelCreate(plr)
+function skelCreate(plr)
 	if plr == Player or not skelGui then return end
 	skelRemove(plr)
 	local folder = Instance.new("Folder")
@@ -3451,7 +3451,7 @@ local function skelCreate(plr)
 	skelCache[plr] = cache
 end
 
-local function skelSetVisible(cache, state)
+function skelSetVisible(cache, state)
 	if not cache then return end
 	for _, b in ipairs(cache.Bones) do b.Visible = state end
 	for _, c in ipairs(cache.Corners) do c.Visible = state end
@@ -3460,7 +3460,7 @@ local function skelSetVisible(cache, state)
 	cache.InfoLabel.Visible = state
 end
 
-local function skelClear()
+function skelClear()
 	for plr in pairs(skelCache) do
 		skelRemove(plr)
 	end
@@ -3473,7 +3473,7 @@ local function skelClear()
 	end
 end
 
-local function skelStart()
+function skelStart()
 	skelClear()
 	local parent = skelGetParent()
 	pcall(function()
@@ -3609,7 +3609,7 @@ function SkeletonESP.getEnabled()
 	return skelOn
 end
 
-local function buildViewPage()
+function buildViewPage()
 	local page = pages["View"]
 	if not page then return end
 	for _, child in ipairs(page:GetChildren()) do
@@ -3676,7 +3676,7 @@ end
 -- ==========================================================================
 -- Car Page (Vehicle Buttons + Speed + Jump + Summon)
 -- ==========================================================================
-local function buildCarPage()
+function buildCarPage()
 	local page = pages["Car"]
 	if not page then return end
 	for _, child in ipairs(page:GetChildren()) do
@@ -4370,14 +4370,14 @@ local itemsSniper = {
 	startTime = os.time(),
 }
 
-local function itemsGetWS()
+function itemsGetWS()
 	if WebSocket and WebSocket.connect then return WebSocket.connect end
 	if syn and syn.websocket and syn.websocket.connect then return syn.websocket.connect end
 	if websocket and websocket.connect then return websocket.connect end
 	return nil
 end
 
-local function itemsTimeAgo(ts)
+function itemsTimeAgo(ts)
 	local s = math.max(0, os.time() - math.floor((ts or 0) / 1000))
 	if s < 5 then return "just now" end
 	if s < 60 then return s .. "s" end
@@ -4388,7 +4388,7 @@ local function itemsTimeAgo(ts)
 	return math.floor(h / 24) .. "d"
 end
 
-local function itemsDing()
+function itemsDing()
 	if not itemsSniper.soundOn then return end
 	pcall(function()
 		local s = Instance.new("Sound")
@@ -4400,7 +4400,7 @@ local function itemsDing()
 	end)
 end
 
-local function itemsNormalize(packet)
+function itemsNormalize(packet)
 	local d = packet and packet.data
 	if not d then return {} end
 	local attrs, cols = d.attributes, d.columns
@@ -4424,7 +4424,7 @@ local function itemsNormalize(packet)
 	return out
 end
 
-local function itemsMerge(newItems, replace)
+function itemsMerge(newItems, replace)
 	if replace then
 		itemsSniper.list = newItems
 		return
@@ -4441,7 +4441,7 @@ local function itemsMerge(newItems, replace)
 	while #itemsSniper.list > ITEMS_MAX do table.remove(itemsSniper.list) end
 end
 
-local function itemsAgeSec(item)
+function itemsAgeSec(item)
 	local ts = tonumber(item and item.createdTime) or 0
 	if ts > 1e12 then
 		ts = ts / 1000 -- ms -> sec
@@ -4449,11 +4449,11 @@ local function itemsAgeSec(item)
 	return math.max(0, os.time() - math.floor(ts))
 end
 
-local function itemsIsFresh(item)
+function itemsIsFresh(item)
 	return itemsAgeSec(item) <= ITEMS_MAX_AGE_SEC
 end
 
-local function itemsPruneOld()
+function itemsPruneOld()
 	local kept = {}
 	for _, it in ipairs(itemsSniper.list) do
 		if itemsIsFresh(it) then
@@ -4463,7 +4463,7 @@ local function itemsPruneOld()
 	itemsSniper.list = kept
 end
 
-local function itemsMatches(item)
+function itemsMatches(item)
 	if item.rarity ~= "Legendary" then return false end
 	if not itemsIsFresh(item) then return false end
 	local sv = string.lower(tostring(item.server or ""))
@@ -4482,7 +4482,7 @@ local function itemsMatches(item)
 	return true
 end
 
-local function itemsCopyJob(id, name)
+function itemsCopyJob(id, name)
 	if not id or id == "" then return false end
 	if setclipboard then
 		pcall(setclipboard, id)
@@ -4491,7 +4491,7 @@ local function itemsCopyJob(id, name)
 	return false
 end
 
-local function buildItemsPage()
+function buildItemsPage()
 	local page = pages["Items"]
 	if not page then return end
 	for _, child in ipairs(page:GetChildren()) do
@@ -5001,7 +5001,7 @@ do
 	if not ok then warn("[SPEED X] buildItemsPage error:", err) end
 end
 
-local function buildServerPage()
+function buildServerPage()
 	local page = pages["Server"]
 	if not page then return end
 	for _, child in ipairs(page:GetChildren()) do
@@ -5236,7 +5236,7 @@ end
 -- ==========================================================================
 -- Settings Page - Skip Crate / Stats / FOV / Theme
 -- ==========================================================================
-local function buildSettingsPage()
+function buildSettingsPage()
 	local page = pages["Settings"]
 	if not page then return end
 	for _, child in ipairs(page:GetChildren()) do
@@ -5888,7 +5888,7 @@ do
 end
 
 -- show UI (always, even if modules fail)
-local function showMain()
+function showMain()
 	pcall(function()
 		Main.Visible = true
 		Main.Size = UDim2.fromOffset(NORMAL_W - 24, NORMAL_H - 20)
